@@ -109,6 +109,45 @@ a {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+.play-button {
+  width: 280px;
+  height: 88px;
+  min-width: 0;
+  min-height: 88px;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(201, 255, 91, 0.72);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.play-button img {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  object-fit: contain;
+  transform: scale(1.7);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+.play-button-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+}
+
+.play-button-copy small {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.play-button-copy strong {
+  font-size: 2.1rem;
+  font-weight: 950;
+}
+
 .header-action:hover {
   box-shadow: 0 0 34px rgba(4, 227, 93, 0.4);
   transform: translateY(-1px);
