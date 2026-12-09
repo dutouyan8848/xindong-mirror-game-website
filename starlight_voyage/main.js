@@ -17,7 +17,6 @@ const regions = links
 
 if (regions.length) {
   const header = document.querySelector('.header');
-  const documentEnd = document.getElementById('how-it-works');
   const rewardsCard = document.querySelector('[data-scroll-rewards]');
   const mobile = window.matchMedia('(max-width: 800px)');
   const rewards = regions.find(region => region.target.id === 'rewards');
@@ -26,7 +25,7 @@ if (regions.length) {
 
   function updateActiveLink() {
     scheduled = false;
-    const readingLine = header.getBoundingClientRect().bottom + 13;
+    const readingLine = header.getBoundingClientRect().bottom + Math.min(80, window.innerHeight * 0.12);
     let active = regions[0].link;
 
     for (const { link, target } of regions) {
@@ -36,7 +35,6 @@ if (regions.length) {
     if (mobile.matches && rewardsCard.getBoundingClientRect().top <= readingLine) {
       active = rewards.link;
     }
-    if (documentEnd.getBoundingClientRect().top <= readingLine) active = null;
     if (active === current) return;
 
     current = active;
@@ -54,6 +52,7 @@ if (regions.length) {
   }
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
   window.addEventListener('pageshow', scheduleUpdate);
   window.addEventListener('hashchange', scheduleUpdate);
   mobile.addEventListener('change', scheduleUpdate);
